@@ -1,0 +1,275 @@
+src/components/site-footer.tsx
+  s_0369c1d6a10265::t_f918a4e14f9199 92,103
+  s_0369c1d6a10265::t_f3468813ed3025 5
+src/lib/oidc.ts
+  s_0369c1d6a10265::t_4d79e8f8da29c3 1-26,33-55,57-59,61-62,64-219
+  s_0369c1d6a10265::t_7afeab8353207b 27-32,56,60,63
+src/app/api/source-list/route.ts
+  s_0369c1d6a10265::t_5f4a53d98eaa17 20
+src/app/api/auth/callback/route.ts
+  s_0369c1d6a10265::t_4ec9596c6f6855 1-111
+src/app/api/live/probe/route.test.ts
+  s_0369c1d6a10265::t_543f228f8f87c9 43-56,61
+  s_0369c1d6a10265::t_c1a1541f9639b3 3
+  s_0369c1d6a10265::t_cf9a90a4c339dc 77-78
+package.json
+  s_0369c1d6a10265::t_8d0328713e4d66 25
+  s_0369c1d6a10265::t_33ad797194fa61 3,8,10
+src/components/site-config.tsx
+  s_0369c1d6a10265::t_09858ab04102c1 1-31
+src/app/layout.tsx
+  s_0369c1d6a10265::t_cab73161444a63 54-55
+  s_0369c1d6a10265::t_58a82511d86c82 22-32
+  s_0369c1d6a10265::t_d9028342795b66 2,5-8,10-11,13-21,33-53,61-64,67-73
+src/app/page.tsx
+  s_0369c1d6a10265::t_4acc00951e4adb 19
+  s_0369c1d6a10265::t_c5a5460e5f2552 40
+  s_0369c1d6a10265::t_9ab2e9a7fa1bf0 189,192
+  s_0369c1d6a10265::t_3233ab40e9d183 415
+  s_0369c1d6a10265::t_b53e426166792c 406
+  s_0369c1d6a10265::t_1a7f078b04486a 180
+  s_0369c1d6a10265::t_b8cdd2b8be31cb 67-68,77-78,81,96,100,116,131,293,331
+pnpm-workspace.yaml
+  s_0369c1d6a10265::t_d82c053cea8a23 2
+  s_0369c1d6a10265::t_743cae5213d0d2 1
+src/components/providers.tsx
+  s_0369c1d6a10265::t_87d7a3a6582abd 13-19
+  s_0369c1d6a10265::t_c772f79705377e 59
+src/components/live-player.tsx
+  s_0369c1d6a10265::t_bd440321dfef0a 53
+  s_0369c1d6a10265::t_7f76e903a1826e 316
+  s_0369c1d6a10265::t_86ddda45d12178 7
+  s_0369c1d6a10265::t_d5076798a6b9e0 374
+  s_0369c1d6a10265::t_709abcb79085b2 52
+src/lib/types.ts
+  s_0369c1d6a10265::t_e719af109f34e7 93-101,107-108
+  s_0369c1d6a10265::t_86fe7260ae00ac 103-104
+  s_0369c1d6a10265::t_2867a2bc319020 115,120-121,192,206
+src/lib/site-config.test.ts
+  s_0369c1d6a10265::t_b30bb9ea52033f 1-10,13-32,34-47,55-75,77-99,101-104
+  s_0369c1d6a10265::t_4b8044f4a95cb1 11-12,33,48-54,76,100
+src/app/api/douban/route.ts
+  s_0369c1d6a10265::t_d9360bac601957 9
+src/components/player-shell.tsx
+  s_0369c1d6a10265::t_d19ea23c6ef940 296
+  s_0369c1d6a10265::t_c1ac7c035f7cf2 60
+  s_0369c1d6a10265::t_84e6ac7880744a 15
+  s_0369c1d6a10265::t_f76500faf7cba8 73-74,77-78,154,156,163,167,169-188,244,351,444,489,491,518-520
+src/lib/proxy-handlers.ts
+  s_0369c1d6a10265::t_5b080f1685a2f8 44,50
+  s_0369c1d6a10265::t_2a837cd7a74019 49,146
+  s_0369c1d6a10265::t_c31a266966fec6 3,18-19,55-57,96,193
+src/lib/api-guard.ts
+  s_0369c1d6a10265::t_c478923ebe902f 2-8,10-17,19,23-24,27-36
+  s_0369c1d6a10265::t_c74a3caeb82e08 37
+src/app/api/status/route.ts
+  s_0369c1d6a10265::t_00cba8053e0554 11,33-39
+  s_0369c1d6a10265::t_1fc848f37f2b51 2,14-26,30
+  s_0369c1d6a10265::t_fc05dc830db342 13,28
+  s_0369c1d6a10265::t_b601a2e58b8e86 6
+src/lib/client-api.ts
+  s_0369c1d6a10265::t_bd3c1b947c38ee 55
+  s_0369c1d6a10265::t_b4b40820c586c5 111-112,114-115
+  s_0369c1d6a10265::t_6e3cd2b0e7645d 3
+next.config.ts
+  s_0369c1d6a10265::t_6a13810a4f5a62 19-20
+src/app/api/publish/route.test.ts
+  s_0369c1d6a10265::t_2808c11f02a8de 3
+  s_0369c1d6a10265::t_ce2b6696652868 28-42,52-53
+src/components/auth.tsx
+  s_0369c1d6a10265::t_f1ddcd06405078 6
+  s_0369c1d6a10265::t_be515dc6e122f3 21-22,34
+  s_0369c1d6a10265::t_2196c8aae74be0 8-9,13-15,45-53,59,93,108-110
+  s_0369c1d6a10265::t_d6329570c98d4c 54
+  s_0369c1d6a10265::t_8226987436b9e8 69
+  s_0369c1d6a10265::t_0807309cb5b369 100,107
+  s_0369c1d6a10265::t_14aae986b1bec3 3,23-24,70,102
+  s_0369c1d6a10265::t_10af28817e977d 88
+  s_0369c1d6a10265::t_afba52e9c513f8 111
+README.md
+  s_0369c1d6a10265::t_a1d9af59dbe8fb 167-168
+  s_0369c1d6a10265::t_4b05b4949d5ba3 37-38,49-54
+  s_0369c1d6a10265::t_ac0b233fe63c43 26
+  s_0369c1d6a10265::t_21eac0e6b075a6 55-56
+  s_0369c1d6a10265::t_eb5d5a79802a4e 177
+  s_0369c1d6a10265::t_8a22793b03f23a 186
+  s_0369c1d6a10265::t_d4bd631681e434 34-36,41
+  s_0369c1d6a10265::t_f81c6d70134278 187-189
+  s_0369c1d6a10265::t_32f7a9dca57ed3 33
+  s_0369c1d6a10265::t_c2337238bb18fd 20,30,64,67,69,76
+.env.example
+  s_0369c1d6a10265::t_69436458c02c06 20-24
+  s_0369c1d6a10265::t_8bdaf6cbfadf49 44
+  s_0369c1d6a10265::t_84e39d7e529adc 1-5,7-19
+  s_0369c1d6a10265::t_8912da602bb3be 25-27
+  s_0369c1d6a10265::t_cfb7dcc83b61d8 28-34
+src/app/globals.css
+  s_0369c1d6a10265::t_de22da18f5f10b 35-37
+  s_0369c1d6a10265::t_1e1e1840098b7d 139,141
+  s_0369c1d6a10265::t_37c1598e5c7c1e 52
+src/components/icon.tsx
+  s_0369c1d6a10265::t_c0f0ed09424386 143-159
+  s_0369c1d6a10265::t_09eacb930e14e2 28-29
+src/app/about/page.tsx
+  s_0369c1d6a10265::t_e5a2a745e9b872 5,8,14,16
+src/app/manifest.ts
+  s_0369c1d6a10265::t_4796abfb0f9a7e 2-5,8,10-11,16
+.github/workflows/package.yml
+  s_0369c1d6a10265::t_0fb36af04ac41c 1-50,55-92
+  s_0369c1d6a10265::t_a95aaea2f71379 51-54
+src/app/api/search/route.ts
+  s_0369c1d6a10265::t_ba16cea9f71f93 192
+  s_0369c1d6a10265::t_d0fc6a4b4be4cf 252
+src/app/api/live/playlist/route.ts
+  s_0369c1d6a10265::t_4c8293b4bdf548 51
+  s_0369c1d6a10265::t_2d26e061a31eb7 76
+src/app/api/search/route.test.ts
+  s_0369c1d6a10265::t_1b9e1be70d0e86 39-52,57
+  s_0369c1d6a10265::t_ffa3e85dd7a4c0 69-70
+  s_0369c1d6a10265::t_17141bd3214509 3
+  s_0369c1d6a10265::t_345fa1b9cc09a8 140,142-145,147-148,150-151
+  s_0369c1d6a10265::t_305f1526328a5f 123-124
+src/app/api/auth/login/route.ts
+  s_0369c1d6a10265::t_c0246358650f46 1-66
+src/app/api/detail/route.ts
+  s_0369c1d6a10265::t_2c4ced1ccd2df8 29
+  s_0369c1d6a10265::t_55e5bf576cb3b6 45-47,77-79
+src/lib/subscription-sync.test.ts
+  s_0369c1d6a10265::t_ebcda8c99f9326 31
+  s_0369c1d6a10265::t_89b5ea856b3767 29
+  s_0369c1d6a10265::t_8e2e09d990ca23 11-14,16-18,38,181-196
+src/app/api/auth/route.ts
+  s_0369c1d6a10265::t_5622e8cc54825a 2-10,14-19,21-30,33,36-37
+src/app/api/bangumi/calendar/route.ts
+  s_0369c1d6a10265::t_c5e9d35dc61d70 9
+src/app/api/hot-list/route.ts
+  s_0369c1d6a10265::t_04cab6d6a3eac0 9
+src/lib/auth.test.ts
+  s_0369c1d6a10265::t_175f76c5d443f3 1-21,24-25,28-50,53-54,57-58,61-96,102-105,108-112,114,116-122,125-129,133-140,143-168,171-172,174-183,185-186,191-197,200-219,222-225,228-234,237-246,249-255
+src/lib/auth.ts
+  s_0369c1d6a10265::t_4394cb344f7c20 4,6-9,13,15-32,35-39,42-47,50-55,58-63,66-76,79-82,85-167,169-174,177,180-185,187,189-191,193-211,213,216-217,220-319
+src/app/api/live/epg/route.ts
+  s_0369c1d6a10265::t_e5f95e0e7b274a 23
+  s_0369c1d6a10265::t_c4127e89bb55f5 46
+src/app/api/publish/route.ts
+  s_0369c1d6a10265::t_e5e802b08633ea 60
+src/components/header.tsx
+  s_0369c1d6a10265::t_abf34bb5af6b29 11
+  s_0369c1d6a10265::t_46f7c9fbbb49fd 20
+  s_0369c1d6a10265::t_95436c64f0a3f2 12
+  s_0369c1d6a10265::t_780fd85680cdd9 45,47
+  s_0369c1d6a10265::t_cd13ad3316f06b 119
+  s_0369c1d6a10265::t_e12df300abde6e 10
+  s_0369c1d6a10265::t_17ce62b420e217 44
+  s_0369c1d6a10265::t_b596544e7e65f7 102,144
+src/app/api/source-list/route.test.ts
+  s_0369c1d6a10265::t_6c0682e5253d9d 49-62,65,70-71
+  s_0369c1d6a10265::t_c41b1d5b3b44d1 3
+src/app/api/live/probe/route.ts
+  s_0369c1d6a10265::t_aca6ed16c1fcf6 543
+  s_0369c1d6a10265::t_bf4d6b08368fd5 393-445,493,580
+src/app/api/source/test/route.ts
+  s_0369c1d6a10265::t_bc1483f9359a6a 11
+src/components/user-menu.tsx
+  s_0369c1d6a10265::t_70fde6acfbcb05 1-150
+src/lib/site-config.ts
+  s_0369c1d6a10265::t_b3b76b697d0415 2,6-7,169,172
+  s_0369c1d6a10265::t_3acda33df63488 158
+  s_0369c1d6a10265::t_97ac0dd70889e4 1,3-5,8-157,159-168,170-171,173-182
+src/components/theme.tsx
+  s_0369c1d6a10265::t_5a3835e0eda321 39-42,48,50-51,55,57
+  s_0369c1d6a10265::t_1f3055228444f3 49,56
+  s_0369c1d6a10265::t_cb4ab0d7ffb346 78
+package-lock.json
+  s_0369c1d6a10265::t_1c2aa2061d9dcc 3,9,21,5306-5314,5806-5814,5948-5960
+pnpm-lock.yaml
+  s_0369c1d6a10265::t_e858626a881634 1-5001
+src/components/login-gate.tsx
+  s_0369c1d6a10265::t_370637924df446 1,4-5,7-21,23-57
+.gitignore
+  s_0369c1d6a10265::t_f5969e68413deb 14-15
+src/app/global-error.tsx
+  s_0369c1d6a10265::t_923db48d9b95cb 48
+src/app/live/page.tsx
+  s_0369c1d6a10265::t_b3948e9dce9487 273,276
+src/app/watch/page.tsx
+  s_0369c1d6a10265::t_9987daff6e5924 32,200,210,225,237,322
+src/components/detail-modal.tsx
+  s_0369c1d6a10265::t_90b432760fabf9 122,127,135,140,156,163,170,214
+src/components/douban-section.tsx
+  s_0369c1d6a10265::t_206e131e2c62a0 3-4,11-12,18,21-22,29-31,34-35,37-39,43,53-61,64,66-79,81-82,88
+src/components/download-manager.tsx
+  s_0369c1d6a10265::t_1feaacfea8cdc0 7,14,39-40,58,60,64-65,68-72,83-95,100,102,115,126-131,161-164,203-206,219-220,224,226-228,245,259
+src/components/drawer.tsx
+  s_0369c1d6a10265::t_d98be0d02d5130 3,12,60,72,74,76,82,86,91,104,130,135-143,147,154,169
+src/components/dropdown.tsx
+  s_0369c1d6a10265::t_bc17a6dadd1014 145,152
+src/components/live-channel-list.tsx
+  s_0369c1d6a10265::t_4ac4c3156a1c4f 23,27-29,80,85,110-111,124-126,131,141,159-163,165,167-168,170,173,176-188,194,199,201,204,208,249-250,252-253,344-356,382-410,418,422-425,429
+src/components/source-manager.tsx
+  s_0369c1d6a10265::t_8ecc1770c58482 22,31,706-726,736-738,754,787-788,790,794,958
+src/components/switch-source.tsx
+  s_0369c1d6a10265::t_82ef0389d769b0 138-140,145,168,176,181,206-211,213-220,227,231,234-237,239-243,246-252,254-255
+src/components/video-card.tsx
+  s_0369c1d6a10265::t_b64f008bb6c05f 4,28,84-85,89,146,151-159,167-190,192-195,254
+src/lib/cms-parser.test.ts
+  s_0369c1d6a10265::t_029ff3675728a0 182,184,202,204
+src/lib/cms-parser.ts
+  s_0369c1d6a10265::t_823a58055bc34c 8,76,126,135,179-181,183-184,186,188-196,198,202-203,206-207
+src/lib/download-saver.ts
+  s_0369c1d6a10265::t_2cbfa25f33c468 33,38,41-48,117
+src/lib/env-recommend-source.ts
+  s_0369c1d6a10265::t_4c115d8a107943 18-27
+src/lib/env-subscriptions.ts
+  s_0369c1d6a10265::t_c87ae3d68ded5e 3-4,18-27
+src/lib/fetch-utils.ts
+  s_0369c1d6a10265::t_246059db70b6e8 3,55-67,69-74,76-81,100-105
+src/lib/m3u8-downloader.test.ts
+  s_0369c1d6a10265::t_01c8c658f80fbf 2
+src/lib/m3u8-downloader.ts
+  s_0369c1d6a10265::t_e79c59d73e711a 81,153,161,171,188-190,192,199-212,214-217,222-223,232,245
+src/lib/m3u8-parse.ts
+  s_0369c1d6a10265::t_73be5bb141d076 133
+src/lib/m3u8.ts
+  s_0369c1d6a10265::t_44fbc403c8ae3b 49
+src/lib/persist-storage.ts
+  s_0369c1d6a10265::t_bbe0b69b04b193 15-16,18-25,27,29,33-39,46,54,58,64,69
+src/lib/source-list-publish.test.ts
+  s_0369c1d6a10265::t_18e81a0b0b3ea7 6
+src/lib/source-list-publish.ts
+  s_0369c1d6a10265::t_2d99f8d52ba50e 37,55
+src/lib/source-list.test.ts
+  s_0369c1d6a10265::t_648b972917ae54 2
+src/lib/source-list.ts
+  s_0369c1d6a10265::t_2b61c8d5c7b780 17,19,22,43,47
+src/lib/ssrf.test.ts
+  s_0369c1d6a10265::t_901289681af5a8 1-2
+src/lib/ssrf.ts
+  s_0369c1d6a10265::t_aa189ae8dc3bbb 25-34
+src/lib/store.ts
+  s_0369c1d6a10265::t_c817e2ee313020 5,7,178-179,212,219-220,282,364-365,434,438,747,751
+src/lib/subscription-sync.ts
+  s_0369c1d6a10265::t_f8c7868bb26565 3,5,14,54,59-60,68,70,77,107,109-114
+src/lib/tvbox-parser.ts
+  s_0369c1d6a10265::t_18c7aa6c7d2d53 13,61,209-210
+src/lib/video-prefetcher.ts
+  s_0369c1d6a10265::t_4847f0a1481d7a 166-169,194-199
+src/lib/xmltv.ts
+  s_0369c1d6a10265::t_646729ca93f31e 82-85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "84a28c156714e6468f69bda5ab68488f48a044e0",
+  "prompts": {},
+  "sessions": {
+    "s_0369c1d6a10265": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "377eb0a9-25cc-42b2-afe7-d1cb1bfd2924",
+        "model": "group/self-dsf"
+      },
+      "human_author": "ShyOvO <cn3shy@qq.com>"
+    }
+  }
+}
