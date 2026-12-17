@@ -107,7 +107,12 @@ export interface CompletedLogin {
 /** 校验授权回调、换取 Token、调用 UserInfo 并校验 sub 一致 */
 export async function completeOidcLogin(currentUrl: URL, flow: OidcFlow): Promise<CompletedLogin> {
   const config = await getOidcConfig();
-  const tokens = await client.authorizationCodeGrant(config, currentUrl, {
+  // openid-client 会把 currentUrl 去掉查询串后作为 token 请求的 redirect_uri；
+  // 反向代理后 req.url 的协议/主机不一定等于对外地址，这里用发起登录时保存的
+  // redirectUri 重建回调 URL，保证与授权请求中的 redirect_uri 完全一致。
+  const callbackUrl = new URL(flow.redirectUri);
+  callbackUrl.search = currentUrl.search;
+  const tokens = await client.authorizationCodeGrant(config, callbackUrl, {
     pkceCodeVerifier: flow.codeVerifier,
     expectedState: flow.state,
     expectedNonce: flow.nonce,
