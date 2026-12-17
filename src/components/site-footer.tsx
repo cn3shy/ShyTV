@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/components/auth';
+import { useSiteConfig } from '@/components/site-config';
 
 /** 上游仓库最新 tag（即最新版本号），用于页脚的更新检测 */
 const UPSTREAM_TAGS_API = 'https://api.github.com/repos/LibreSpark/LibreTV/tags?per_page=1';
@@ -88,6 +89,7 @@ function UpdateTip({ update }: { update: UpstreamUpdate | null }) {
 /** 全站统一页脚：仓库链接 + 版本号（悬停显示上游更新检测结果） */
 export function SiteFooter() {
   const { version } = useAuth();
+  const { name: siteName } = useSiteConfig();
   const upstreamUpdate = useUpstreamUpdate(version);
   return (
     <footer className="border-t border-line py-4">
@@ -98,7 +100,7 @@ export function SiteFooter() {
           rel="noopener noreferrer"
           className="group relative inline-block cursor-help hover:text-accent"
         >
-          LibreTV{version ? ` v${version}` : ''}
+          {siteName}{version ? ` v${version}` : ''}
           {version && <UpdateTip update={upstreamUpdate} />}
         </a>
         {' · '}

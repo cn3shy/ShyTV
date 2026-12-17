@@ -1,6 +1,6 @@
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { POST } from './route';
-import { SESSION_COOKIE, signSession } from '@/lib/auth';
+import { SESSION_COOKIE, createSession } from '@/lib/auth';
 
 /**
  * 发布接口单测：登录守卫、字段白名单与条数上限。
@@ -25,7 +25,21 @@ vi.mock('@/lib/source-list-publish', () => ({
 function makeRequest(body: unknown, options?: { authenticated?: boolean }): Request {
   const headers: Record<string, string> = { 'Content-Type': 'application/json' };
   if (options?.authenticated !== false) {
-    headers.cookie = `${SESSION_COOKIE}=${signSession().token}`;
+    const session = createSession({
+      user: {
+        sub: 'u_test',
+        username: null,
+        name: null,
+        avatar: null,
+        email: null,
+        emailVerified: null,
+        appId: null,
+        role: null,
+        identityScope: null,
+      },
+      tokens: { accessToken: 'test-access', refreshToken: 'test-refresh', expiresAt: Date.now() + 3_600_000 },
+    });
+    headers.cookie = `${SESSION_COOKIE}=${session.id}`;
   }
   return new Request('https://local.test/api/publish', {
     method: 'POST',
@@ -35,7 +49,8 @@ function makeRequest(body: unknown, options?: { authenticated?: boolean }): Requ
 }
 
 beforeAll(() => {
-  process.env.PASSWORD = 'test-password';
+  process.env.OIDC_CLIENT_ID = 'test-client-id';
+  process.env.OIDC_CLIENT_SECRET = 'test-client-secret';
 });
 
 beforeEach(() => {

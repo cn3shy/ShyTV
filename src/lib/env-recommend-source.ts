@@ -15,3 +15,13 @@ export function getEnvRecommendSource(): RecommendSourceValue | undefined {
   );
   return undefined;
 }
+
+/**
+ * 部署者通过 DISABLE_RECOMMEND 环境变量强制关闭首页推荐区（设为 1 或 true）。
+ * 与 DEFAULT_RECOMMEND_SOURCE 的「默认值」语义不同：这是站点级硬开关，
+ * 对所有访客生效（不渲染推荐区，设置里对应条目一并隐藏），移除该变量即恢复。
+ */
+export function isRecommendDisabled(): boolean {
+  const raw = process.env.DISABLE_RECOMMEND?.trim().toLowerCase();
+  return raw === '1' || raw === 'true';
+}

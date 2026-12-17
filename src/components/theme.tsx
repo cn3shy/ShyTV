@@ -36,19 +36,25 @@ function apply(choice: ThemeChoice): 'light' | 'dark' {
   return resolved;
 }
 
+function isThemeChoice(value: string | null): value is ThemeChoice {
+  return value === 'light' || value === 'dark' || value === 'system';
+}
+
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<ThemeChoice>('dark');
   const [resolved, setResolved] = useState<'light' | 'dark'>('dark');
 
   useEffect(() => {
-    const stored = (localStorage.getItem(STORAGE_KEY) as ThemeChoice | null) || 'dark';
-    setThemeState(stored);
-    setResolved(apply(stored));
+    const stored = localStorage.getItem(STORAGE_KEY);
+    const initial: ThemeChoice = isThemeChoice(stored) ? stored : 'dark';
+    setThemeState(initial);
+    setResolved(apply(initial));
 
     const media = window.matchMedia('(prefers-color-scheme: dark)');
     const onChange = () => {
-      const current = (localStorage.getItem(STORAGE_KEY) as ThemeChoice | null) || 'dark';
-      if (current === 'system') {
+      const current = localStorage.getItem(STORAGE_KEY);
+      const choice: ThemeChoice = isThemeChoice(current) ? current : 'dark';
+      if (choice === 'system') {
         setResolved(apply('system'));
       }
     };
@@ -69,7 +75,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 export function ThemeToggle() {
   const { theme, resolved, setTheme } = useTheme();
   const next: ThemeChoice = theme === 'light' ? 'dark' : theme === 'dark' ? 'system' : 'light';
-  const label = theme === 'system' ? '跟随系统（当前深色）' : theme === 'dark' ? '深色' : '浅色';
+  const label = theme === 'system' ? `跟随系统（当前${resolved === 'dark' ? '深色' : '浅色'}）` : theme === 'dark' ? '深色' : '浅色';
   const nextLabel = next === 'light' ? '浅色' : next === 'dark' ? '深色' : '跟随系统';
 
   return (

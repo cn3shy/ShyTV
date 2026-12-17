@@ -1,6 +1,6 @@
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { POST } from './route';
-import { SESSION_COOKIE, signSession } from '@/lib/auth';
+import { SESSION_COOKIE, createSession } from '@/lib/auth';
 
 /**
  * 测活接口单测：流式 NDJSON、codec 解析、内容校验、结果缓存、内网放行。
@@ -40,12 +40,25 @@ function mockUpstream(): { fn: ReturnType<typeof vi.fn> } {
 }
 
 function makeRequest(urls: string[], stream: boolean): Request {
-  const { token } = signSession();
+  const session = createSession({
+    user: {
+      sub: 'u_test',
+      username: null,
+      name: null,
+      avatar: null,
+      email: null,
+      emailVerified: null,
+      appId: null,
+      role: null,
+      identityScope: null,
+    },
+    tokens: { accessToken: 'test-access', refreshToken: 'test-refresh', expiresAt: Date.now() + 3_600_000 },
+  });
   return new Request(`https://local.test/api/live/probe${stream ? '?stream=1' : ''}`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      cookie: `${SESSION_COOKIE}=${token}`,
+      cookie: `${SESSION_COOKIE}=${session.id}`,
     },
     body: JSON.stringify({ urls }),
   });
@@ -61,8 +74,8 @@ async function readNdjson(res: Response) {
 }
 
 beforeAll(() => {
-  process.env.PASSWORD = 'test-password';
-  delete process.env.PROXY_SECRET;
+  process.env.OIDC_CLIENT_ID = 'test-client-id';
+  process.env.OIDC_CLIENT_SECRET = 'test-client-secret';
 });
 
 afterEach(() => {

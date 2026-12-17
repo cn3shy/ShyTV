@@ -3,7 +3,6 @@ import { guardRequest, jsonError } from '@/lib/api-guard';
 import { checkLiveUrlAllowed } from '@/lib/ssrf';
 import { fetchUpstream } from '@/lib/fetch-utils';
 import { getLiveCache, setLiveCache } from '@/lib/live-cache';
-import { MAX_LIVE_PLAYLIST_BYTES, readTextWithLimit } from '@/lib/upstream-limits';
 import { parseM3u } from '@/lib/m3u-parser';
 import type { LivePlaylistResponse } from '@/lib/types';
 
@@ -49,7 +48,7 @@ function toM3uText(playlist: LivePlaylistResponse): string {
  * - format=m3u 返回解析后的标准 M3U 文本（订阅导出）。
  */
 export async function GET(req: Request) {
-  const guarded = guardRequest(req);
+  const guarded = await guardRequest(req);
   if (guarded) return guarded;
 
   const sp = new URL(req.url).searchParams;
@@ -74,7 +73,7 @@ export async function GET(req: Request) {
       if (!res.ok) {
         return jsonError(`订阅地址请求失败: ${res.status}`, 502);
       }
-      text = await readTextWithLimit(res, MAX_LIVE_PLAYLIST_BYTES, '直播订阅');
+      text = await res.text();
     } catch (err) {
       return jsonError(`订阅地址请求失败: ${err instanceof Error ? err.message : '未知错误'}`, 502);
     }

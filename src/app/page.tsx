@@ -16,6 +16,7 @@ import { useToast } from '@/components/toast';
 import { EmptyState } from '@/components/states';
 import { Icon } from '@/components/icon';
 import { SiteFooter } from '@/components/site-footer';
+import { useSiteConfig } from '@/components/site-config';
 
 /**
  * 首页：搜索（URL ?s= 驱动，可后退/分享）+ 豆瓣推荐。
@@ -36,6 +37,7 @@ function HomeContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const { toast } = useToast();
+  const { name: siteName } = useSiteConfig();
   const urlQuery = searchParams.get('s') || '';
   // 精确订阅所需字段（对齐 live 页的做法）：搜索流式期间逐源写健康度、
   // 打开设置抽屉/历史面板等无关 store 变化，都不应触发首页整树重渲染
@@ -62,13 +64,8 @@ function HomeContent() {
     envSources.find((a) => a.key === key)?.name ??
     key;
 
-  /**
-   * 本次搜索「配置层面」实际参与的源：去重复、校验 URL、排除停用订阅。
-   * 刻意不按 sourceHealth 过滤——健康度会在流式搜索中被 onSource 实时改写，
-   * 若把它放进 queryKey / 分母，会出现 5/4 的进度、结果区被 NoSourceGuide 顶掉，
-   * 甚至触发 React Query 在搜索中途 refetch。健康度只在 queryFn 发起时取一次快照。
-   */
-  const querySources = useMemo(() => {
+  const selectedSources = useMemo(() => {
+    // selectedKeys 可能含历史残留的重复 key：按 key 去重，避免同源重复搜索
     const seen = new Set<string>();
     return selectedKeys
       .map((key) => resolveSource({ customAPIs, envSources }, key))
@@ -77,14 +74,11 @@ function HomeContent() {
         seen.add(s.key);
         return true;
       })
+      // 自动停用期内的源不参与搜索（到期自动恢复）
+      .filter((s) => !isSourceDisabled({ sourceHealth }, s.key))
       // 所属订阅被整体停用的源同样跳过（无损：各源勾选状态保留，重新启用即恢复）
       .filter((s) => !isInDisabledSubscription({ subscriptions }, s.key));
-  }, [customAPIs, envSources, selectedKeys, subscriptions]);
-  // 源地址 / 订阅启停 / 勾选集合变化时缓存必须失效；健康度变化不进 key。
-  const querySourceSignature = useMemo(
-    () => querySources.map((s) => `${s.key}:${s.url}`).join('|'),
-    [querySources]
-  );
+  }, [customAPIs, envSources, selectedKeys, sourceHealth, subscriptions]);
   const disabledSources = useMemo(
     () => selectedKeys.filter((key) => isSourceDisabled({ sourceHealth }, key)),
     [selectedKeys, sourceHealth]
@@ -99,17 +93,11 @@ function HomeContent() {
   );
 
   const searchQuery = useQuery({
-    queryKey: ['search', urlQuery, querySourceSignature, yellowFilter],
+    queryKey: ['search', urlQuery, selectedKeys, yellowFilter],
     // 与 runSearch 的截断规则保持一致：顶栏搜索 / 手动构造长链接不会绕过上限
     queryFn: ({ signal }) => {
       setStreamedOutcomes([]);
-      // 健康度取「请求发起时」的快照：后续 onSource 改写不会改 queryKey，
-      // 也不会让分母/空状态在搜索半途缩水。
-      const sources = querySources.filter(
-        (s) => !isSourceDisabled({ sourceHealth: useAppStore.getState().sourceHealth }, s.key)
-      );
-      if (sources.length === 0) return { list: [], failures: [] };
-      return api.search(urlQuery.slice(0, 100), sources, yellowFilter, {
+      return api.search(urlQuery.slice(0, 100), selectedSources, yellowFilter, {
         signal,
         // 逐源结算即更新：结果边搜边渲染，同时滚动健康度
         onSource: (outcome) => {
@@ -125,7 +113,7 @@ function HomeContent() {
         },
       });
     },
-    enabled: Boolean(urlQuery) && querySources.length > 0,
+    enabled: Boolean(urlQuery) && selectedSources.length > 0,
     // 5 分钟内从播放页返回时直接使用缓存，不重新搜索（服务端另有 60s 结果缓存兜底）
     staleTime: 300_000,
   });
@@ -140,7 +128,7 @@ function HomeContent() {
       inputRef.current?.focus();
       return;
     }
-    if (querySources.length === 0) {
+    if (selectedSources.length === 0) {
       toast('请先在设置中添加并勾选点播源', 'warning');
       return;
     }
@@ -189,7 +177,7 @@ function HomeContent() {
             className="pointer-events-none absolute inset-x-0 top-0 h-[420px] -z-10"
             style={{
               background:
-                'radial-gradient(60% 60% at 50% 0%, rgba(35,173,229,0.10) 0%, rgba(35,173,229,0.03) 45%, transparent 75%)',
+                'radial-gradient(60% 60% at 50% 0%, rgb(var(--c-accent) / 0.10) 0%, rgb(var(--c-accent) / 0.03) 45%, transparent 75%)',
             }}
           />
         )}
@@ -198,10 +186,10 @@ function HomeContent() {
         <section className={cn('flex flex-col items-center', urlQuery ? 'mb-6' : 'mt-8 mb-8')}>
           {!urlQuery && (
             <header className="text-center mb-6">
-              <h1 className="text-4xl sm:text-5xl font-bold brand-gradient">LibreTV</h1>
+              <h1 className="text-4xl sm:text-5xl font-bold brand-gradient">{siteName}</h1>
             </header>
           )}
-          {urlQuery && <h1 className="sr-only">LibreTV 视频搜索</h1>}
+          {urlQuery && <h1 className="sr-only">{siteName} 视频搜索</h1>}
           {/* 定位容器比胶囊宽一圈：浮层按它的宽度对齐，接缝处不会与胶囊边框错位 1px */}
           <div ref={searchHistory.containerRef} className="relative w-full max-w-2xl">
             <form
@@ -302,7 +290,7 @@ function HomeContent() {
                 “<span className="text-content">{urlQuery}</span>” 的搜索结果
                 {isSearching ? (
                   <span className="text-faint">
-                    （已就绪 {streamedOutcomes.length}/{querySources.length} 个源…）
+                    （已就绪 {streamedOutcomes.length}/{selectedSources.length} 个源…）
                   </span>
                 ) : (
                   searchQuery.data && (
@@ -340,7 +328,7 @@ function HomeContent() {
               </div>
             )}
 
-            {querySources.length === 0 ? (
+            {selectedSources.length === 0 ? (
               <NoSourceGuide hasSources={customAPIs.length > 0 || envSources.length > 0} />
             ) : list.length > 0 ? (
               <>
@@ -349,7 +337,6 @@ function HomeContent() {
                     <AggregatedCard
                       key={group.key}
                       group={group}
-                      sources={querySources}
                       onOpen={(item) => setDetailItem(item)}
                     />
                   ))}
@@ -416,6 +403,7 @@ function ResultsSkeleton() {
 
 /** 无点播源 / 未勾选点播源时的引导（替代旧版首屏静默空白） */
 function NoSourceGuide({ hasSources = false }: { hasSources?: boolean }) {
+  const { name: siteName } = useSiteConfig();
   return (
     <div className="border border-dashed border-line rounded-xl p-10 text-center max-w-lg mx-auto">
       <h3 className="text-content font-medium mb-2">{hasSources ? '尚未勾选点播源' : '先添加一个点播源'}</h3>
@@ -424,7 +412,7 @@ function NoSourceGuide({ hasSources = false }: { hasSources?: boolean }) {
           <>点击右上角「设置」，勾选要参与搜索的点播源后重新搜索。</>
         ) : (
           <>
-            LibreTV 不内置任何采集站。点击右上角「设置 → 添加 API」，填入一个
+            {siteName} 不内置任何采集站。点击右上角「设置 → 添加 API」，填入一个
             Apple CMS 采集站地址（如 <code className="text-accent text-xs">https://example.com/api.php/provide/vod</code>），
             勾选后即可开始搜索。
           </>

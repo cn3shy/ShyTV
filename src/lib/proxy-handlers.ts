@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { guardRequest, jsonError } from '@/lib/api-guard';
-import { checkLiveUrlAllowed, isValidProxyUrl } from '@/lib/ssrf';
+import { checkLiveUrlAllowed, isBlockedByDNS, isValidProxyUrl } from '@/lib/ssrf';
 import { fetchWithSafeRedirects } from '@/lib/fetch-utils';
 import { rewriteM3u8, LIVE_STREAM_BASE } from '@/lib/m3u8';
 
@@ -15,26 +15,8 @@ import { rewriteM3u8, LIVE_STREAM_BASE } from '@/lib/m3u8';
  * 旧地址（缓存页 / 已下发的播放列表）不受影响。
  */
 
-/** 环境变量必须是纯整数且在合理范围内；非法值直接回退默认，避免 AbortSignal.timeout(NaN) / attempt <= NaN */
-export function parseProxyEnvInt(raw: string | undefined, fallback: number, min: number, max: number): number {
-  const text = raw?.trim();
-  if (!text || !/^\d+$/.test(text)) return fallback;
-  const value = Number(text);
-  return Number.isFinite(value) && value >= min && value <= max ? value : fallback;
-}
-
-/** .m3u8 判定必须先剥 query/hash：带 token 的清单地址很常见，Content-Type 又未必是 mpegurl */
-export function isM3u8TargetUrl(url: string): boolean {
-  return url.toLowerCase().split(/[?#]/, 1)[0].endsWith('.m3u8');
-}
-
-/** fetchWithSafeRedirects 对首跳/跳转的 SSRF 拒绝统一带「被拒绝」字样 */
-function isSSRFRejection(err: unknown): boolean {
-  return err instanceof Error && /被拒绝/.test(err.message);
-}
-
-const TIMEOUT_MS = parseProxyEnvInt(process.env.REQUEST_TIMEOUT, 8000, 1, 120_000);
-const MAX_RETRIES = parseProxyEnvInt(process.env.MAX_RETRIES, 1, 0, 10);
+const TIMEOUT_MS = parseInt(process.env.REQUEST_TIMEOUT || '8000', 10);
+const MAX_RETRIES = parseInt(process.env.MAX_RETRIES || '1', 10);
 const HEADER_TIMEOUT_MS = 15_000;
 const UA =
   process.env.USER_AGENT ||
@@ -52,29 +34,6 @@ function isDoubanHost(host: string): boolean {
   );
 }
 
-/**
- * 未登录即可代理的图片域白名单（精确后缀匹配，防 `evil-bgm.tv` 类绕过）：
- * 豆瓣封面需要 Referer 伪装；热榜 cover_proxy 镜像与 Bangumi 封面
- * 均为公开图片 CDN，无 Referer 校验，仅需防开放代理滥用。
- */
-function isAnonymousImageHost(host: string): boolean {
-  const h = host.toLowerCase();
-  return (
-    isDoubanHost(h) ||
-    h === 'doubanio.viki.moe' || h.endsWith('.doubanio.viki.moe') ||
-    h === 'bgm.tv' || h.endsWith('.bgm.tv')
-  );
-}
-
-// 未鉴权的图片等资源也允许走代理（豆瓣防盗链需要 Referer 伪装）；
-// 但为防止被当作开放代理滥用，仅放行上述公开图片域，其余必须已登录。
-function looksLikeImageUrl(target: string): boolean {
-  const host = (() => {
-    try { return new URL(target).hostname; } catch { return ''; }
-  })();
-  return isAnonymousImageHost(host);
-}
-
 /** 解码路径段形式的代理目标（网关可能已把 %2F 解码为 /，失败时原样返回） */
 export function decodePathTarget(encodedUrl: string): string {
   try { return decodeURIComponent(encodedUrl); } catch { return encodedUrl; }
@@ -82,19 +41,20 @@ export function decodePathTarget(encodedUrl: string): string {
 
 /**
  * 通用流式代理（点播 / 图片）：
+ * - 所有请求（含图片）均要求已通过 ShyID 登录，未登录直接拒绝；
  * - 已登录会话（httpOnly cookie）→ m3u8 重写后的分片同源请求自动携带，不再有旧版丢鉴权参数的问题；
- * - 未登录仅放行图片目标（豆瓣封面等），且同样受 SSRF 防护约束；
  * - m3u8 文本重写为代理地址，分片/key/map 全部经本站转发，规避上游 CORS。
  */
 export async function handleProxyRequest(req: Request, targetUrl: string): Promise<Response> {
-  const guarded = guardRequest(req);
-  if (guarded && !looksLikeImageUrl(targetUrl)) return guarded;
+  const guarded = await guardRequest(req);
+  if (guarded) return guarded;
 
   if (!isValidProxyUrl(targetUrl)) {
     return new NextResponse('无效的 URL', { status: 400 });
   }
-  // 不再前置 isBlockedByDNS：fetchWithSafeRedirects 会对首跳和每一跳都做
-  // checkUpstreamAllowed，重复一次 dns.lookup 没有收益。被拒绝时在下方映射回 403。
+  if (await isBlockedByDNS(targetUrl)) {
+    return new NextResponse('不允许访问私有/保留网络地址', { status: 403 });
+  }
 
   const headers: Record<string, string> = { 'User-Agent': UA, Accept: '*/*' };
   try {
@@ -121,14 +81,6 @@ export async function handleProxyRequest(req: Request, targetUrl: string): Promi
       break;
     } catch (err) {
       lastError = err;
-      // 前置 DNS 预检已移除，这里把逐跳校验的拒绝恢复成原来的 403 语义；
-      // SSRF 拒绝不会因重试而改变，没必要浪费请求。
-      if (isSSRFRejection(err)) {
-        return new NextResponse(
-          err instanceof Error ? err.message : '不允许访问私有/保留网络地址',
-          { status: 403 }
-        );
-      }
     }
   }
   if (!response) {
@@ -141,7 +93,7 @@ export async function handleProxyRequest(req: Request, targetUrl: string): Promi
   const contentType = response.headers.get('content-type') || '';
   const isM3u8 =
     contentType.includes('mpegurl') || contentType.includes('x-mpegurl') ||
-    isM3u8TargetUrl(targetUrl);
+    targetUrl.toLowerCase().endsWith('.m3u8');
 
   // m3u8 文本：重写为代理地址（以重定向后的最终 URL 为 base 解析相对地址）
   if (isM3u8) {
@@ -191,7 +143,7 @@ export async function handleProxyRequest(req: Request, targetUrl: string): Promi
  * - 部署者可设 LIVE_ALLOW_PRIVATE=1 显式放行内网自建源（默认拒绝）。
  */
 export async function handleLiveStreamRequest(req: Request, targetUrl: string): Promise<Response> {
-  const guarded = guardRequest(req);
+  const guarded = await guardRequest(req);
   if (guarded) return guarded;
 
   const verdict = await checkLiveUrlAllowed(targetUrl);
@@ -238,7 +190,7 @@ export async function handleLiveStreamRequest(req: Request, targetUrl: string): 
   const contentType = response.headers.get('content-type') || '';
   const isM3u8 =
     contentType.includes('mpegurl') || contentType.includes('x-mpegurl') ||
-    isM3u8TargetUrl(targetUrl);
+    targetUrl.toLowerCase().split('?')[0].endsWith('.m3u8');
 
   // HLS manifest：重写变体/分片地址指向本路由，保证后续请求同源同鉴权。
   // 关键：以重定向后的最终 URL 为 base 解析相对地址（gslb 调度源 302 后路径会变）

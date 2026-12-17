@@ -1,6 +1,6 @@
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { GET } from './route';
-import { SESSION_COOKIE, signSession } from '@/lib/auth';
+import { SESSION_COOKIE, createSession } from '@/lib/auth';
 
 /**
  * 订阅接口单测：格式自动识别（LibreTV-SourceList / TVBOX）、统计透传，
@@ -46,16 +46,29 @@ async function readJson(res: Response): Promise<SubPayload> {
 }
 
 function makeRequest(subUrl = 'https://feed.example.com/subscription.json'): Request {
-  const { token } = signSession();
+  const session = createSession({
+    user: {
+      sub: 'u_test',
+      username: null,
+      name: null,
+      avatar: null,
+      email: null,
+      emailVerified: null,
+      appId: null,
+      role: null,
+      identityScope: null,
+    },
+    tokens: { accessToken: 'test-access', refreshToken: 'test-refresh', expiresAt: Date.now() + 3_600_000 },
+  });
   const sp = new URLSearchParams({ url: subUrl });
   return new Request(`https://local.test/api/source-list?${sp.toString()}`, {
-    headers: { cookie: `${SESSION_COOKIE}=${token}` },
+    headers: { cookie: `${SESSION_COOKIE}=${session.id}` },
   });
 }
 
 beforeAll(() => {
-  process.env.PASSWORD = 'test-password';
-  delete process.env.PROXY_SECRET;
+  process.env.OIDC_CLIENT_ID = 'test-client-id';
+  process.env.OIDC_CLIENT_SECRET = 'test-client-secret';
 });
 
 beforeEach(() => {
