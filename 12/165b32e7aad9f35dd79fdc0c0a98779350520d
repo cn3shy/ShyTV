@@ -1,0 +1,19 @@
+src/lib/oidc.ts
+  s_0369c1d6a10265::t_c1f42cca0a7335 110-115
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "12165b32e7aad9f35dd79fdc0c0a98779350520d",
+  "prompts": {},
+  "sessions": {
+    "s_0369c1d6a10265": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "377eb0a9-25cc-42b2-afe7-d1cb1bfd2924",
+        "model": "group/self-dsf"
+      },
+      "human_author": "ShyOvO <cn3shy@qq.com>"
+    }
+  }
+}
