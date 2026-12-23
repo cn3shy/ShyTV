@@ -1,0 +1,31 @@
+package.json
+  s_6614e721298783::t_b3abc46f103066 3
+src/app/api/detail/route.ts
+  s_6614e721298783::t_cc5fd86936c24d 3,65
+src/app/api/search/route.ts
+  s_6614e721298783::t_dc19475cf8bdac 3,102
+src/app/api/source/test/route.ts
+  s_6614e721298783::t_18391f293faf17 5,40
+src/components/detail-modal.tsx
+  s_6614e721298783::t_3f92a6c9e699f6 135-138
+src/lib/cms-parser.test.ts
+  s_6614e721298783::t_a17a8d18d011e4 10,47-69
+src/lib/cms-parser.ts
+  s_6614e721298783::t_481041b8bf45a0 20-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c51a262bca9c3dd10f8d041bf8f700ae5c41b12b",
+  "prompts": {},
+  "sessions": {
+    "s_6614e721298783": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a0d8-0222-7d80-8f79-e81cc452aa08",
+        "model": "deepseek-pansofthk/deepseek-flash"
+      },
+      "human_author": "ShyOvO <cn3shy@qq.com>"
+    }
+  }
+}
