@@ -55,8 +55,7 @@ export function getOidcConfig(): Promise<client.Configuration> {
   const key = `${getShyidIssuer()}|${process.env.OIDC_CLIENT_ID}|${isInsecureOidcAllowed() ? 'insecure' : 'secure'}`;
   if (cachedConfig && cachedConfig.key === key) return cachedConfig.promise;
 
-  let promise: Promise<client.Configuration>;
-  promise = discoveryConfig().catch((err) => {
+  const promise: Promise<client.Configuration> = discoveryConfig().catch((err) => {
     if (cachedConfig?.promise === promise) cachedConfig = undefined;
     throw err;
   });

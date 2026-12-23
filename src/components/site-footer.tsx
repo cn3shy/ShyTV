@@ -93,19 +93,46 @@ export function SiteFooter() {
   const upstreamUpdate = useUpstreamUpdate(version);
   return (
     <footer className="border-t border-line py-4">
-      <p className="text-center text-xs text-faint">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-xs text-faint">
+          <a
+            href="https://github.com/LibreSpark/LibreTV"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group relative inline-block cursor-help hover:text-accent"
+          >
+            {siteName}{version ? ` v${version}` : ''}
+            {version && <UpdateTip update={upstreamUpdate} />}
+          </a>
+          {' · '}
+          AGPL-3.0 License
+        </p>
         <a
-          href="https://github.com/LibreSpark/LibreTV"
+          href="https://id.3shy.cn/dock/SHY-NQSN-NR2W"
           target="_blank"
           rel="noopener noreferrer"
-          className="group relative inline-block cursor-help hover:text-accent"
+          aria-label="ShyID 已停靠 · SHY-NQSN-NR2W"
         >
-          {siteName}{version ? ` v${version}` : ''}
-          {version && <UpdateTip update={upstreamUpdate} />}
+          <img
+            src="https://id.3shy.cn/api/v1/public/docks/SHY-NQSN-NR2W/badge-light.svg?v=1"
+            width={256}
+            height={28}
+            alt="ShyID 已停靠 · SHY-NQSN-NR2W"
+            loading="lazy"
+            decoding="async"
+            className="dark:hidden"
+          />
+          <img
+            src="https://id.3shy.cn/api/v1/public/docks/SHY-NQSN-NR2W/badge-dark.svg?v=1"
+            width={256}
+            height={28}
+            alt="ShyID 已停靠 · SHY-NQSN-NR2W"
+            loading="lazy"
+            decoding="async"
+            className="hidden dark:block"
+          />
         </a>
-        {' · '}
-        AGPL-3.0 License
-      </p>
+      </div>
     </footer>
   );
 }
