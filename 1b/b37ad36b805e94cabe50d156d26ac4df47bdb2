@@ -1,0 +1,31 @@
+bun.lock
+  s_5875eb30ec04d5::t_84e8a07286634f 1-1068
+src/components/site-footer.tsx
+  s_0369c1d6a10265::t_d58715f809778f 96-109,111,114,116-133,135
+src/lib/oidc.ts
+  s_0369c1d6a10265::t_cd7bc8c823e174 58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1bb37ad36b805e94cabe50d156d26ac4df47bdb2",
+  "prompts": {},
+  "sessions": {
+    "s_0369c1d6a10265": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "377eb0a9-25cc-42b2-afe7-d1cb1bfd2924",
+        "model": "unknown"
+      },
+      "human_author": "ShyOvO <cn3shy@qq.com>"
+    },
+    "s_5875eb30ec04d5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29ba0-f5ed-7903-aac5-2f8eb101404f",
+        "model": "deepseek-pansofthk/deepseek-flash"
+      },
+      "human_author": "ShyOvO <cn3shy@qq.com>"
+    }
+  }
+}
